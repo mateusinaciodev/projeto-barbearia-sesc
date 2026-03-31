@@ -1,0 +1,522 @@
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+    display: block;
+}
+body {
+    line-height: 1;
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 16px;
+    height: 100vh;
+    width: 100%;
+}
+ol, ul {
+    list-style: none;
+}
+blockquote, q {
+    quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+    content: '';
+    content: none;
+}
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+#main {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100vh;
+}
+
+#sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100%;
+    width: 70px;
+    background-color: #f2f2f2;
+    -webkit-box-shadow: 1px 0px 8px 1px #5E5E5E; 
+    box-shadow: 1px 0px 8px 1px #5E5E5E;
+}
+
+#sidebar .navbar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;    
+}
+
+#sidebar .navbar .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    height: 50px;
+    font-size: 1.0em;
+    border-bottom: 1px solid #c0c0c0;
+    color: #696868;
+}
+
+#sidebar .navbar .nav-item:hover {
+    background-color: #069;
+    color: #f2f2f2;
+}
+
+#sidebar .navbar .nav-item.active {
+    background-color: #069;
+    color: #f2f2f2;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 70px);
+}
+
+#content .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; 
+    width: 100%;
+    height: 65px;
+}
+
+#content .header .hdash{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    width: 45%;
+    height: 100%; 
+    font-size: 2em;
+    opacity: 0.7;
+}
+
+#content .header .hhello{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    width: 45%;
+    opacity: 0.6;    
+}
+
+
+#content .page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+
+#content .page .quick-page {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(90% + 20px);
+    height: 100px;
+}
+
+#content .page .quick-page .box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 10px;
+    width: 30%;
+    height: 80px;
+    border-radius: 4px;
+}
+
+/** Agenda */
+#content-schedule {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 95px);
+    max-height: 100%;
+    padding: 25px 30px;
+    overflow: scroll;
+}
+
+#content-schedule .schedule-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+#content-schedule .schedule-header .schedule-title{
+    font-size: 2.5em;
+    color: #333;
+}
+
+#content-schedule .schedule-header .schedule-nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    margin-bottom: 10px;
+    gap: 20px;
+}
+
+#monthYear{
+    color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+.box-blue {
+    background-color: #2279d8;
+    color: #f2f2f2;
+}
+
+.box-green {
+    background-color: #00A84E;
+    color: #f2f2f2;
+}
+.box-yellow {
+    background-color: #FFC53B;
+    color: #f2f2f2;
+}
+
+.box .box-icon {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: calc(100% - 10px);
+}
+   
+#content .page .graphic-page {
+    display: flex;
+    flex-direction: row;
+    width: calc(90% + 20px);
+    height: 250px;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+#content .page .graphic-page .graphic-billing{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 46%;
+    height: 250px;
+    border:2px solid #f3f3f3;
+    border-radius: 4px;
+    padding: 6px;
+    
+
+}
+#content .page .graphic-page .graphic-billing .billing-title{
+    height: 30px;
+    width: calc(100% - 10px );
+    background-color: white;
+    padding-left: 10px;
+    font-weight: bold;
+}
+
+#content .page .graphic-page .graphic-billing .billing-graph{
+    width: 100%;
+    height: calc(100% - 30px);
+    background-color: white
+}
+
+#content .page .graphic-page .graphic-service {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 46%;
+    height: 250px;
+    border: 2px solid #f3f3f3;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+#content .page .graphic-page .graphic-service .service-title{
+    height: 30px;
+    width: calc(100% - 10px );
+    background-color: white;
+    padding-left: 10px;
+    font-weight: bold;         
+}
+#content .page .graphic-page .graphic-service .service-graph{
+    width: 100%;
+    height: calc(100% - 30px);
+    background-color: white;
+}
+
+#content .footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    width: 100%;
+    height: 35px;
+}
+
+
+/** Agenda */
+
+
+
+#schedule .schedule-weekdays{
+    display: flex;
+    border: 1px solid #c3c3c3;
+    background: #ececec;    
+}
+
+#schedule .schedule-weekdays div{
+    border-right: 2px solid #c3c3c3; padding: 10px 0;
+}
+
+#schedule .schedule-weekdays div:last-child{
+    border-right: none;
+}
+
+.schedule-weekdays div {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+/* CORPO */
+.schedule-body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* SEMANA */
+.week {
+    display: flex;
+}
+
+/* DIA */
+.day-card {
+    flex: 1;
+    min-height: 130px;
+    border: 1px solid #e0e0e0;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.day-card.empty {
+    background: #fafafa;
+}
+
+/* NUMERO DO DIA */
+.day-number {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* EVENTOS */
+.events {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.event {
+    background: #0d6efd;
+    color: #fff;
+    font-size: 11px;
+    padding: 4px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+button {
+    padding: 6px 12px;
+    border: 1px solid #0d6efd;
+    background: #0d6efd;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0b5ed7;
+}
+
+.event {
+    text-align: center;
+    font-size: 11px;
+}
+
+.schedule-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    width: 100%;
+    height: 35px;
+}
+
+
+/** Atendimento */
+#appointment {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 95px);
+    max-height: 100%;
+    padding: 25px 30px;
+    overflow: scroll;
+}
+
+#appointment .appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#appointment .appointment-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+} 
+
+#appointment .appointment-content .box-support {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 8px 0;
+}
+
+#appointment .appointment-content .box-appointment .info {
+    border-radius: 4px;
+    padding: 15px;
+}
+
+#appointment .appointment-content .box-appointment .info span {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+#appointment .appointment-content .box-appointment .actions {
+    display: flex;
+    flex-direction: row;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+#appointment .appointment-content .box-appointment .actions .action-image {
+    width: 50%;
+}
+#appointment .appointment-content .box-appointment .actions .action-image .input-file {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #555;
+}
+
+#appointment .appointment-content .box-appointment .actions .action-image .input-file::file-selector-button {
+    cursor: pointer;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: #4f46e5;
+    color: white;
+    transition: 0.3s;
+}
+
+#appointment .appointment-content .box-appointment .actions .action-image .input-file::file-selector-button:hover {
+    background: #3730a3;
+}
+
+#appointment .appointment-content .box-appointment .actions .action-btn {
+    display:flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 50%;
+}
+
+#appointment .appointment-content .box-appointment .actions .action-btn .btn-finish {
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 1.1em;
+    background: #4f46e5;
+    color: #fff;
+}
+#appointment .appointment-content .box-appointment .actions .action-btn .btn-finish:hover {
+    background: #3730a3;
+}
+
+#appointment .appointment-content .box-appointment .actions .action-btn .btn-delete {
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 1.1em;
+    background: #e74c3c;
+    color: #fff;
+    margin-left: 10px;
+}
+
+
+#appointment .appointment-footer {
+    text-align: center;
+}
+
+.box-azul {
+  background-color: #3498db !important;
+  color: #fff;
+}
+
+.box-verde {
+  background-color: #2ecc71 !important;
+  color: #fff;
+}
+
+.box-vermelho {
+  background-color: #e74c3c !important;
+  color: #fff;
+}

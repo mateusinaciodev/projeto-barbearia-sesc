@@ -1,0 +1,22 @@
+{
+    "name": "antonielbordin/app-pip-barber",
+    "description": "Pip Barber",
+    "homepage": "http://github.com/antonielbordin/app-pip-barber",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Antoniel Bordin",
+            "email": "antonielbordin@hotmail.com"
+        }
+    ],
+    "require": {
+        "slim/psr7": "^1.5",
+        "slim/slim": "^4.10",
+        "slim/twig-view": "^3.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

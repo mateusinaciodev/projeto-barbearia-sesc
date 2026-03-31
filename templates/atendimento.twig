@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIP Barber - Atendimento</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+  /* Botão flutuante */
+  .fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    font-size: 28px;
+    background-color: #126e02;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+  }
+
+  .fab:hover {
+    background: #069;
+    transform: scale(1.1);
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .modal-content {
+    background: #fff;
+    padding: 25px;
+    width: 400px;
+    border-radius: 12px;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .close {
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  .btn-save {
+    width: 100%;
+    padding: 10px;
+    background-color: #ff6b00;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  </style>
+</head>
+<body>
+  <main id="main">
+    <aside id="sidebar" >
+      <nav class="navbar">
+        <span class="nav-item" data-route="/">
+          <span class="icon-home"></span>
+        </span>
+        <span class="nav-item" data-route="/agenda">
+          <span class="icon-calendar"></span>
+        </span>
+        <span class="nav-item" data-route="/atendimento">
+          <span class="icon-users"></span>
+        </span>
+        <span class="nav-item" data-route="/logout">
+          <span class="icon-exit"></span>
+        </span>
+      </nav>
+    </aside>
+    <section id="appointment">
+      <header class="appointment-header">
+        <h1>{{ "now"|date("l") }}</h1>
+        <span class="data">Agenda do dia - {{ "now"|date("d/m/Y") }}</span>
+      </header>
+      <section class="appointment-content">
+        {% for appointment in appointments %}
+
+        {% set statusClass = 
+          appointment.status == 1 ? 'box-azul' :
+          (appointment.status == 2 ? 'box-verde' : 'box-vermelho')
+        %}
+
+        <article class="box-appointment">
+          <div class="info {{ statusClass }}">
+            <span>{{ appointment.time_appointment }}</span>
+            <span>Cliente: {{ appointment.customer_name }}</span>
+            <span>Atendente: {{ appointment.employee_name }}</span>
+            <span>Serviço: {{ appointment.service_name }}</span>
+            <span>R$ {{ appointment.value_service }}</span>            
+          </div>
+
+          <div class="actions">
+            <label class="action-image">
+              <input class="input-file"
+                type="file"
+                name="thumb"
+                accept="image/png, image/jpeg"/>
+              Adicionar fotos antes e depois
+            </label>
+
+            {% if appointment.status == 1 %}
+            <div class="action-btn">
+              <button
+                class="btn-finish"
+                data-id="{{ appointment.id }}"
+                data-value="{{ appointment.value_service }}">
+                Finalizar atendimento
+              </button>
+              <button
+                class="btn-delete"
+                data-id="{{ appointment.id }}">
+                Excluir agendamento
+              </button>
+            </div>
+            {% endif %}
+
+          </div>
+        </article>
+
+        {% else %}
+        <p>Nenhum atendimento para hoje.</p>
+        {% endfor %}
+      </section>
+      <footer class="appointment-footer">
+        &copy; PIP Barber - 2025 - versão 1.0 Beta - Todos os direitos reservados
+      </footer>
+      <button id="btnAddAppointment" class="fab"> + </button>
+    </section>
+  </main>
+
+  <!-- Modal Novo Atendimento -->
+  <div id="modalAppointment" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Novo Atendimento</h2>
+        <span id="closeModal" class="close">&times;</span>
+      </div>
+
+      <form id="formAppointment">
+        <div class="form-group">
+          <label>Horário</label>
+          <input type="time" name="time_appointment" required>
+        </div>
+
+        <div class="form-group">
+          <label>Cliente</label>
+          <select name="id_customer" id="selectCustomer" required>
+            <option value="">Selecione um cliente</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Atendente</label>
+          <select name="id_employee" id="selectEmployee" required>
+            <option value="">Selecione um atendente</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Serviço</label>
+          <select name="id_service" id="selectService" required>
+            <option value="">Selecione um serviço</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Valor</label>
+          <input type="number" step="0.01" 
+            name="value_service" 
+            id="valueService"
+            readonly required>
+        </div>
+
+        <button type="submit" class="btn-save">
+          Salvar Atendimento
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Faturamento -->
+  <div id="modalBilling" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Finalizar Atendimento</h2>
+        <span id="closeBillingModal" class="close">&times;</span>
+      </div>
+      <form id="formBilling">
+        <input type="hidden" name="id_appointment" id="billingIdAppointment">
+        <input type="hidden" id="serviceValue">
+        <div class="form-group">
+          <label>Forma de pagamento</label>
+          <select name="payment_method" id="paymentMethod" required>
+            <option value="">Selecione</option>
+            <option value="pix">PIX</option>
+            <option value="cartao">Cartão</option>
+            <option value="dinheiro">Dinheiro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Valor do serviço</label>
+          <input type="text" id="serviceValueDisplay" readonly>
+        </div>
+        <div class="form-group">
+          <label>Valor recebido</label>
+          <input type="number" step="0.01" id="amountReceived" required>
+        </div>
+        <div class="form-group">
+          <label>Troco</label>
+          <input type="text" id="changeValue" readonly>
+        </div>
+        <button type="submit" class="btn-save">
+          Confirmar Pagamento
+        </button>
+      </form>
+    </div>
+  </div>
+
+</body>
+<script src="/static/js/main.js"></script>
+<script>
+// Elementos
+const billingModal = document.getElementById("modalBilling");
+const closeBillingModal = document.getElementById("closeBillingModal");
+
+const billingIdAppointment = document.getElementById("billingIdAppointment");
+const serviceValueInput = document.getElementById("serviceValue");
+const serviceValueDisplay = document.getElementById("serviceValueDisplay");
+const amountReceived = document.getElementById("amountReceived");
+const changeValue = document.getElementById("changeValue");
+
+// Abrir modal ao clicar em finalizar
+document.querySelectorAll(".btn-finish").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    const idAppointment = this.dataset.id;
+    const serviceValue = parseFloat(this.dataset.value);
+
+    billingIdAppointment.value = idAppointment;
+    serviceValueInput.value = serviceValue;
+
+    serviceValueDisplay.value = "R$ " + serviceValue.toFixed(2);
+    changeValue.value = "R$ 0.00";
+
+    billingModal.style.display = "flex";
+  });
+});
+
+// Fechar modal
+closeBillingModal.onclick = () => billingModal.style.display = "none";
+
+// Calcular troco automaticamente
+amountReceived.addEventListener("input", function () {
+
+  const received = parseFloat(this.value) || 0;
+  const serviceValue = parseFloat(serviceValueInput.value) || 0;
+
+  const change = received - serviceValue;
+
+  changeValue.value = "R$ " + change.toFixed(2);
+});
+
+document.getElementById("formBilling").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const amount = parseFloat(amountReceived.value) || 0;
+
+  const data = {
+    id_appointment: parseInt(billingIdAppointment.value),
+    payment_method: document.getElementById("paymentMethod").value,
+    value_service: parseFloat(serviceValueInput.value) || 0,
+    amount_received: amount,
+    change: amount - (parseFloat(serviceValueInput.value) || 0)
+  };
+
+  fetch('/billing', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    credentials: 'same-origin',
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(res => {
+    if (res.success) {      
+      alert("Atendimento finalizado!");
+      billingModal.style.display = "none";
+      // Atualiza tela
+      window.location.reload();      
+    } else {
+      alert("Faturamento já realizado!");
+      billingModal.style.display = "none";
+    }
+  })
+  .catch(err => console.error(err));
+});
+
+</script>
+
+</html>

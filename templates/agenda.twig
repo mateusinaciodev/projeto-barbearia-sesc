@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>PIP Barber - Agenda</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main id="main">
+        <aside id="sidebar" >
+            <nav class="navbar">
+                <span class="nav-item" data-route="/">
+                    <span class="icon-home"></span>
+                </span>
+                <span class="nav-item" data-route="/agenda">
+                    <span class="icon-calendar"></span>
+                </span>
+                <span class="nav-item" data-route="/atendimento">
+                    <span class="icon-users"></span>
+                </span>
+                <span class="nav-item" data-route="/logout">
+                    <span class="icon-exit"></span>
+                </span>
+            </nav>
+        </aside>
+        <section id="content-schedule">
+            <header class="schedule-header">
+                <span class="schedule-title"> Agenda </span>
+                <div class="schedule-nav">
+                    <button id="prev">Mês Anterior</button>
+                    <h2 id="monthYear"></h2>
+                    <button id="next">Mês Seguinte</button>
+                </div>       
+            </header>
+        
+            <section id="schedule">
+                <div class="schedule-weekdays">
+                    <div>Dom</div>
+                    <div>Seg</div>
+                    <div>Ter</div>
+                    <div>Qua</div>
+                    <div>Qui</div>
+                    <div>Sex</div>
+                    <div>Sáb</div>
+                </div>
+
+                <div class="schedule-body" id="scheduleBody"></div>
+            </section>
+
+            <footer class="schedule-footer">
+                &copy; PIP Barber - 2025 - versão 1.0 Beta - Todos os direitos reservados.
+            </footer>
+        </section>
+    </main>
+    
+</body>
+<script src="/static/js/main.js"></script>
+</html>

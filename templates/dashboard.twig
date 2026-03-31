@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Sistema</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <main id="main">
+       <aside id="sidebar" >
+            <nav class="navbar">
+                <span class="nav-item" data-route="/">
+                    <span class="icon-home"></span>
+                </span>
+                <span class="nav-item" data-route="/agenda">
+                    <span class="icon-calendar"></span>
+                </span>
+                <span class="nav-item" data-route="/atendimento">
+                    <span class="icon-users"></span>
+                </span>
+                <span class="nav-item" data-route="/logout">
+                    <span class="icon-exit"></span>
+                </span>
+            </nav>
+        </aside>
+
+        <section id="content">
+            <header class="header">
+                <div class="hdash">
+                    <span >Dashbord</span>
+                </div>            
+                <div class="hhello">                    
+                    <span>
+                        Bem-vindo, <strong>{{user}}</strong>
+                    </span>          
+                </div>
+            </header>
+
+            <section class="page">
+                <section class="quick-page">
+                    <section class="box box-blue">
+                        <span>Agendamentos do mês</span>
+                        <span>{{ appointmentsCurrentMonth }}</span>
+                    </section>
+                    <section class="box box-green">
+                        <span>Total clientes cadastrados</span>
+                        <span>{{ countCustomer }}</span>
+                    </section>
+                    <section class="box box-yellow">
+                        <div>Faturamento do mês</div>
+                        <div class="box-icon">
+                            <div>R$ 0,00</div>
+                            <div class="eye-position">
+                                <span class="icon-eye"></span>
+                            </div>
+                        </div>
+
+                    </section>
+                </section>
+
+                <section class="graphic-page">
+                    <section class="graphic-billing">
+                        <div class="billing-title">
+                            <span>Faturamento mensal</span>
+                        </div>
+                        <div class="billing-graph">
+                           <canvas id="billingChart"></canvas>                            
+                        </div>
+                    </section>
+                    <section class="graphic-service">
+                        <div class="service-title">
+                            <span>Serviços realizados no mês</span>
+                        </div>
+                        <div class="service-graph">
+                           <canvas id="serviceChart"></canvas>                        
+                        </div>
+                    </section>
+                </section>
+            </section>
+
+            <footer class="footer">
+                &copy; PIP Barber - 2025 - versão 1.0 Beta - Todos os direitos reservados
+            </footer>
+        </section>
+    </main>
+    <script src="/static/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+<script>
+   const appointmentsCompletedData = {{ appointmentsMonthCompleted|json_encode|raw }};
+  
+   const labels = appointmentsCompletedData.map(item => item.service);
+   const values = appointmentsCompletedData.map(item => item.total);
+
+ /* ========= GRÁFICO 1 — SERVIÇOS ========= */
+  const ctxFaturamento = document
+    .getElementById('billingChart')
+    .getContext('2d');
+
+  new Chart(ctxFaturamento, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'],
+      datasets: [{
+        label: 'Serviços Realizados',
+        data: [65, 59, 80, 81, 56, 55, 40],
+        borderColor: 'rgb(75, 192, 192)',
+        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  });
+
+  /* ========= GRÁFICO 2 — FATURAMENTO ========= */
+  
+  const ctxServicos = document
+    .getElementById('serviceChart')
+    .getContext('2d');
+
+   new Chart(ctxServicos, {
+      type: 'bar',
+      data: {
+         labels: labels,
+         datasets: [{
+            label: 'Serviços concluídos no mês',
+            data: values,
+            backgroundColor: 'rgba(54, 162, 235, 0.6)'
+         }]
+      },
+      options: {
+         responsive: true,
+         maintainAspectRatio: false,
+         scales: {
+            y: {
+            beginAtZero: true
+            }
+         }
+      }
+   });
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIP Barber - Login</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #069, #4e73df);
+    }
+
+    main {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    input {
+      padding: 0.6rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #4e73df;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    .input-error {
+      border-color: red;
+    }
+
+    button {
+      padding: 0.7rem;
+      border: none;
+      border-radius: 5px;
+      background: #4e73df;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2e59d9;
+    }
+
+    footer {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>PIP Barber</h1>
+    </header>
+
+    <section>
+      <form id="loginForm" novalidate>
+        
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" name="username" required>
+          <span class="error" id="userError">Informe o usuário</span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" name="password" required minlength="4">
+          <span class="error" id="passError">Senha deve ter pelo menos 4 caracteres</span>
+        </div>
+
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <footer>
+      <p>&copy; PIP Barber - 2025 - versão 1.0 Beta - Todos os direitos reservados</p>
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+
+    const userError = document.getElementById("userError");
+    const passError = document.getElementById("passError");   
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+     
+      let valid = true;
+
+      // Reset estados
+      userError.style.display = "none";
+      passError.style.display = "none";
+      username.classList.remove("input-error");
+      password.classList.remove("input-error");
+
+      // Validação usuário
+      if (username.value.trim() === "") {
+        userError.style.display = "block";
+        username.classList.add("input-error");
+        valid = false;
+      }
+
+      // Validação senha
+      if (password.value.length < 4) {
+        passError.style.display = "block";
+        password.classList.add("input-error");
+        valid = false;
+      }
+
+      if (valid) {         
+        fetch('/login', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json' 
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              username: username.value,
+              password: password.value
+            })
+        })
+        .then(response => response.json())
+        .then(data => {            
+            if (data.success) {
+                // ✅ REDIRECT
+                window.location.href = '/dashboard';
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
